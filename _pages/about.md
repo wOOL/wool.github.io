@@ -2,26 +2,32 @@
 layout: about
 title: about
 permalink: /
-subtitle: 
+subtitle: 'Doubleday AI Academic Fellow in Translational Health Research, <a href="https://www.kcl.ac.uk/people/yongxin-yang">King’s College London</a>'
 
 profile:
   align: right
   image: yyang.jpg
   image_circular: false # crops the image to make it circular
-  address: >
-    <p>CS417</p>
-    <p>Mile End Road</p>
-    <p>EECS, QMUL</p>
+  more_info: >
+    <p>Guy’s Tower</p>
+    <p>Guy’s Hospital</p>
+    <p>Great Maze Pond</p>
+    <p>London SE1 1UL</p>
 
-news: true  # includes a list of news items
 selected_papers: true # includes a list of papers marked as "selected={true}"
-social: true  # includes social icons at the bottom of the page
+social: true # includes social icons at the bottom of the page
+
+announcements:
+  enabled: true # includes a list of news items
+  scrollable: true # adds a vertical scroll bar if there are more than 3 news items
+  limit: 5 # leave blank to include all the news in the `_news` folder
+
+latest_posts:
+  enabled: false # this site has no blog
 ---
 
-Yongxin Yang is a Lecturer in Financial Technology at Queen Mary University of London. Previously, he was a Lecturer in Machine Learning at University of Surrey.
+Dr Yongxin Yang is a Doubleday AI Academic Fellow in Translational Health Research at King’s College London. Previously, he was a Lecturer in Machine Learning at Queen Mary University of London. His research focuses on machine learning (transfer learning, domain generalization, and meta-learning) and its applications in medicine (medical genetics and fairness in medical AI) and finance (portfolio optimization and derivatives pricing).
 
-He received his PhD from QMUL in 2017, supervised by [Professor Timothy Hospedales](https://homepages.inf.ed.ac.uk/thospeda/ "The Best PhD Supervisor!").
+He has been listed among Stanford/Elsevier’s top 2% of scientists since 2022 and was named a Rising Star of Science by Research.com in 2025 and 2026. He serves as an associate editor for Intelligent Medicine and as an area chair for NeurIPS, ICML, ICLR, AAAI, and CoLLAs.
 
-His research is in the area of machine learning (transfer learning, domain generalization, and meta learning) and its applications in finance (portfolio optimization and derivatives pricing) and medical genetics.
-
-Apart from being a (rather casual) researcher, he is an ACCA certified accountant and a professional web designer. He co-founded a few companies and holds some consulting roles in industry.
+He is a co-founder of Ekitech, a cloud infrastructure provider for medical data analysis, and co-founder and CTO of BeCertain, a KCL spinout developing comprehensive AI tools for dentists.

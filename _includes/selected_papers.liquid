@@ -1,0 +1,21 @@
+{%- comment -%}
+  Local override of al_folio_core's _includes/selected_papers.liquid
+  (tracked in .al-folio-overrides.yml).
+
+  Upstream renders every selected={true} paper in papers.bib file order
+  (`--group_by none`), which for this bibliography means oldest first.
+  Like the patch on the pre-v1 site, this lists the selected papers newest
+  year first and keeps the papers.bib order within a year. The year range is
+  computed from the build date, so a new year needs no edit here.
+{%- endcomment -%}
+{%- assign last_year = site.time | date: '%Y' | plus: 1 -%}
+<div class="publications">
+  {%- for y in (2000..last_year) reversed -%}
+    {%- capture year_papers -%}
+      {% bibliography --group_by none --query @*[selected=true,year={{ y }}]* %}
+    {%- endcapture -%}
+    {%- if year_papers contains '<li' -%}
+      {{ year_papers }}
+    {%- endif -%}
+  {%- endfor -%}
+</div>

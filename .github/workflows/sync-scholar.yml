@@ -1,0 +1,87 @@
+name: Sync publications from Google Scholar
+
+# Merges a Google Scholar BibTeX export into _bibliography/papers.bib with
+# bin/sync_scholar.py (keeps selected={true} and other site-only fields), then
+# redeploys the site if anything changed. Two ways in:
+#
+# 1. Automatic, best effort: every Monday this job downloads the profile's
+#    export URL (DEFAULT_EXPORT_URL in bin/sync_scholar.py). Google Scholar
+#    blocks most requests from GitHub's servers, so this often does nothing;
+#    a blocked run ends with a warning, not a failure. You can also start it
+#    from the Actions tab ("Run workflow").
+# 2. Always works: export BibTeX from your Scholar profile (select all >
+#    Export > BibTeX) and upload it as _bibliography/scholar_export.bib on
+#    github.com ("Add file" > "Upload files"). That push runs this job, which
+#    merges the file.
+#
+# Note: GitHub pauses scheduled workflows in a repository with no activity for
+# 60 days; re-enable it from the Actions tab if that happens.
+
+on:
+  schedule:
+    - cron: "23 6 * * 1" # Mondays 06:23 UTC
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+    paths:
+      - "_bibliography/scholar_export.bib"
+
+permissions:
+  contents: write # commit the updated papers.bib
+  actions: write # start deploy.yml (pushes made with GITHUB_TOKEN do not trigger it)
+
+concurrency:
+  group: sync-scholar
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v7
+
+      - name: Merge Scholar export into papers.bib 📚
+        id: sync
+        shell: bash
+        run: |
+          set +e
+          if [ "${{ github.event_name }}" = "push" ]; then
+            python3 bin/sync_scholar.py --file _bibliography/scholar_export.bib
+          else
+            python3 bin/sync_scholar.py
+          fi
+          status=$?
+          set -e
+          if [ "$status" -eq 2 ]; then
+            msg="Google Scholar blocked the download from GitHub's servers, so nothing changed. To sync now, upload an export as _bibliography/scholar_export.bib."
+            echo "::warning::$msg"
+            echo "⚠️ $msg" >> "$GITHUB_STEP_SUMMARY"
+            echo "blocked=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: Commit and push 📤
+        id: commit
+        if: steps.sync.outputs.blocked != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _bibliography/papers.bib
+          if git diff --staged --quiet; then
+            echo "✅ Publications are already up to date." >> "$GITHUB_STEP_SUMMARY"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Sync publications from Google Scholar"
+            git push
+            echo "✅ papers.bib updated from Google Scholar; redeploying." >> "$GITHUB_STEP_SUMMARY"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Redeploy site 🚀
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref "${{ github.ref_name }}"

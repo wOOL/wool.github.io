@@ -1,0 +1,16 @@
+# Social links shown at the bottom of the home page, in this order.
+# Rendered by the jekyll-socials plugin: https://github.com/george-gca/jekyll-socials
+email: yongxin.yang@kcl.ac.uk
+orcid_id: 0000-0003-4134-8559
+scholar_userid: F7PtrL8AAAAJ
+# jekyll-socials has no built-in SSRN entry; a custom entry with an Academicons
+# class restores the SSRN icon the old site had.
+ssrn:
+  logo: ai ai-ssrn
+  title: SSRN
+  url: https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=5399249
+github_username: wOOL
+kcl_profile:
+  logo: fa-solid fa-building-columns
+  title: KCL profile
+  url: https://www.kcl.ac.uk/people/yongxin-yang

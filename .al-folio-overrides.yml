@@ -1,0 +1,10 @@
+---
+version: 1
+overrides:
+  _includes/selected_papers.liquid:
+    owner: al_folio_core
+    gem_version: 1.0.15
+    upstream_path: _includes/selected_papers.liquid
+    upstream_sha256: 2ea68b7784ce9638aa1f4f81c4fd2508f05c315bad0cf6c63223fe526de1e364
+    local_sha256: 2bff9e88ea3da1317585435d43fa760f73a3e952f6666fea727b58e31115db8f
+    acknowledged_at: '2026-12-16'
