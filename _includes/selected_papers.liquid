@@ -7,10 +7,15 @@
   Like the patch on the pre-v1 site, this lists the selected papers newest
   year first and keeps the papers.bib order within a year. The year range is
   computed from the build date, so a new year needs no edit here.
+
+  Set `selected_papers_since: <year>` in the page's front matter
+  (_pages/about.md) to list only selected papers from that year on; older
+  papers keep their selected={true} flag in papers.bib either way.
 {%- endcomment -%}
+{%- assign first_year = page.selected_papers_since | default: 2000 -%}
 {%- assign last_year = site.time | date: '%Y' | plus: 1 -%}
 <div class="publications">
-  {%- for y in (2000..last_year) reversed -%}
+  {%- for y in (first_year..last_year) reversed -%}
     {%- capture year_papers -%}
       {% bibliography --group_by none --query @*[selected=true,year={{ y }}]* %}
     {%- endcapture -%}

@@ -14,6 +14,7 @@ profile:
     <p>Guy’s Tower<br>Guy’s Hospital<br>Great Maze Pond<br>London SE1 1UL</p>
 
 selected_papers: true # includes a list of papers marked as "selected={true}"
+selected_papers_since: 2022 # only list selected papers from this year on
 social: true # includes social icons at the bottom of the page
 
 announcements:
