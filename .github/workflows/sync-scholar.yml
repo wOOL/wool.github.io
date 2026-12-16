@@ -10,9 +10,9 @@ name: Sync publications from Google Scholar
 #    a blocked run ends with a warning, not a failure. You can also start it
 #    from the Actions tab ("Run workflow").
 # 2. Always works: export BibTeX from your Scholar profile (select all >
-#    Export > BibTeX) and upload it as _bibliography/scholar_export.bib on
-#    github.com ("Add file" > "Upload files"). That push runs this job, which
-#    merges the file.
+#    Export > BibTeX), open _bibliography/scholar_export.bib on github.com,
+#    click the pencil (edit), replace its contents with the export and commit.
+#    That push runs this job, which merges the file.
 #
 # Note: GitHub pauses scheduled workflows in a repository with no activity for
 # 60 days; re-enable it from the Actions tab if that happens.
@@ -48,6 +48,11 @@ jobs:
         run: |
           set +e
           if [ "${{ github.event_name }}" = "push" ]; then
+            if [ ! -f _bibliography/scholar_export.bib ]; then
+              echo "_bibliography/scholar_export.bib was removed; nothing to merge." >> "$GITHUB_STEP_SUMMARY"
+              echo "blocked=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
             python3 bin/sync_scholar.py --file _bibliography/scholar_export.bib
           else
             python3 bin/sync_scholar.py

@@ -8,7 +8,7 @@ Source of [yang.ac](https://yang.ac), built with [al-folio](https://github.com/a
 
 To pull in changes from Google Scholar:
 
-- **On github.com:** export BibTeX from the Scholar profile (select all, then Export > BibTeX) and upload the file as `_bibliography/scholar_export.bib`. The "Sync publications from Google Scholar" workflow merges it and redeploys.
+- **On github.com:** export BibTeX from the Scholar profile (select all, then Export > BibTeX), open `_bibliography/scholar_export.bib`, click the pencil to edit, replace its contents with the export and commit. The "Sync publications from Google Scholar" workflow merges it into `papers.bib` and redeploys.
 - **Locally:** run `python3 bin/sync_scholar.py --file <export.bib>` (or with no arguments, to download the profile's export URL), then commit and push.
 
 The merge keeps `selected={true}` and other site-only fields (`pdf`, `code`, ...) and makes duplicate Scholar keys unique. The workflow also tries the download itself every Monday, but Google Scholar usually blocks GitHub's servers, so the upload route is the reliable one.
