@@ -8,11 +8,10 @@ profile:
   align: right
   image: yyang.jpg
   image_circular: false # crops the image to make it circular
+  # One <p> with <br>: al_folio_core 1.0.15 styles these <p>s inline-block and its
+  # one-line-per-<p> desktop rule still targets the pre-v1 .address class.
   more_info: >
-    <p>Guy’s Tower</p>
-    <p>Guy’s Hospital</p>
-    <p>Great Maze Pond</p>
-    <p>London SE1 1UL</p>
+    <p>Guy’s Tower<br>Guy’s Hospital<br>Great Maze Pond<br>London SE1 1UL</p>
 
 selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
