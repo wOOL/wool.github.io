@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://wool.github.io/sitemap.xml
+Sitemap: https://yang.ac/sitemap.xml
