@@ -4,7 +4,7 @@ Source of [yang.ac](https://yang.ac), built with [al-folio](https://github.com/a
 
 ## Publications
 
-`_bibliography/papers.bib` mirrors Google Scholar. Add `selected={true}` to an entry to list it under "selected publications" on the home page (newest year first).
+`_bibliography/papers.bib` mirrors Google Scholar. Add `selected={true}` to an entry to list it under "selected publications" on the home page (newest year first, from the year set by `selected_papers_since` in `_pages/about.md`).
 
 To pull in changes from Google Scholar:
 
@@ -13,6 +13,11 @@ To pull in changes from Google Scholar:
 
 The merge keeps `selected={true}` and other site-only fields (`pdf`, `code`, ...) and makes duplicate Scholar keys unique. The workflow also tries the download itself every Monday, but Google Scholar usually blocks GitHub's servers, so the upload route is the reliable one.
 
-## Local theme override
+## Local theme overrides
 
-`_includes/selected_papers.liquid` overrides the al_folio_core version to list selected papers newest year first. It is recorded in `.al-folio-overrides.yml`; after updating the gems, `bundle exec al-folio upgrade overrides audit` reports whether upstream changed the original.
+Two files override their al_folio_core versions:
+
+- `_includes/selected_papers.liquid` lists selected papers newest year first, starting from `selected_papers_since`.
+- `_includes/news.liquid` shows news dates as month and year.
+
+Both are recorded in `.al-folio-overrides.yml`; after updating the gems, `bundle exec al-folio upgrade overrides audit` reports whether upstream changed the originals.
