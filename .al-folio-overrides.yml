@@ -1,6 +1,13 @@
 ---
 version: 1
 overrides:
+  _includes/news.liquid:
+    owner: al_folio_core
+    gem_version: 1.0.15
+    upstream_path: _includes/news.liquid
+    upstream_sha256: 2a37611539b5b3d59050cc20b8d008ca070e253d953724f6499a422e9b186f63
+    local_sha256: 8a3f2fb4e75b5ebe7c015f6b57217f18c669ccbbe039c787e0d73799774e7184
+    acknowledged_at: '2026-12-16'
   _includes/selected_papers.liquid:
     owner: al_folio_core
     gem_version: 1.0.15
