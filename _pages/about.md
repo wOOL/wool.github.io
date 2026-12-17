@@ -25,4 +25,4 @@ Dr Yongxin Yang is a Doubleday AI Academic Fellow in Translational Health Resear
 
 He has been listed among Stanford/Elsevier’s top 2% of scientists since 2022 and was named a Rising Star of Science by Research.com in 2025 and 2026. He serves as an associate editor for Intelligent Medicine and as an area chair for NeurIPS, ICML, ICLR, AAAI, and CoLLAs.
 
-He is a co-founder of Ekitech, a cloud infrastructure provider for medical data analysis, and co-founder and CTO of BeCertain, a KCL spinout developing comprehensive AI tools for dentists.
+He is a co-founder of [Ekitech](https://www.imperialgene.com/), a cloud infrastructure provider for medical data analysis, and co-founder and CTO of [BeCertain](https://becertain.ai/), a KCL spinout developing comprehensive AI tools for dentists.
